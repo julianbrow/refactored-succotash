@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubix Cube Solve Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <h1>Rubix Cube Solve Tracker</h1>
+            <p>Track Big Cube Solve Times</p>
+        </header>
+
+        <section class="cube-size-selector card">
+            <label for="cubeSizeSelect" class="label">Select Cube Size</label>
+            <select id="cubeSizeSelect" class="cube-select">
+                <option value="4x4">4x4</option>
+                <option value="5x5">5x5</option>
+                <option value="6x6">6x6</option>
+                <option value="7x7">7x7</option>
+                <option value="8x8">8x8</option>
+                <option value="9x9">9x9</option>
+                <option value="10x10">10x10</option>
+                <option value="11x11">11x11</option>
+            </select>
+        </section>
+
+        <section class="timer-panel card">
+            <div class="timer-header">
+                <div>
+                    <span class="label">Total Solve Time</span>
+                    <div id="mainTimer" class="timer-value">00:00.00</div>
+                </div>
+                <div class="step-indicator">
+                    <span class="label">Current Step</span>
+                    <div id="currentStep" class="step-value">Ready</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startButton" class="btn btn-primary">Start</button>
+                <button id="splitButton" class="btn btn-secondary" disabled>Split</button>
+                <button id="resetButton" class="btn btn-ghost" disabled>Reset</button>
+            </div>
+
+            <div class="split-times">
+                <div class="split-item">
+                    <span>Centers</span>
+                    <strong id="centersTime">00:00.00</strong>
+                </div>
+                <div class="split-item">
+                    <span>Edges</span>
+                    <strong id="edgesTime">00:00.00</strong>
+                </div>
+                <div class="split-item">
+                    <span>3x3</span>
+                    <strong id="threeTime">00:00.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-panel card">
+            <h2>Saved Solves & Averages <span id="cubeSizeDisplay">(4x4)</span></h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span>Total average</span>
+                    <strong id="avgTotal">—</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Centers average</span>
+                    <strong id="avgCenters">—</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Edges average</span>
+                    <strong id="avgEdges">—</strong>
+                </div>
+                <div class="summary-card">
+                    <span>3x3 average</span>
+                    <strong id="avgThree">—</strong>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <h3>Recent solves</h3>
+                <div class="history-table-wrap">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Centers</th>
+                                <th>Edges</th>
+                                <th>3x3</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr><td colspan="7" class="empty-row">No saved solves.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="graph-card">
+                <div class="graph-header">
+                    <h3>Performance Graph</h3>
+                    <div class="graph-controls">
+                        <div class="control-group">
+                            <label class="control-label">Metric:</label>
+                            <select id="graphMetric" class="graph-select">
+                                <option value="totalTime">Total Time</option>
+                                <option value="centersTime">Centers</option>
+                                <option value="edgesTime">Edges</option>
+                                <option value="threeTime">3x3</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">View:</label>
+                            <select id="graphView" class="graph-select">
+                                <option value="individual">Individual Times</option>
+                                <option value="daily">Daily Averages</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="graph-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="theme-toggle">
+            <button id="themeToggle" class="theme-btn">
+                Switch to Light Mode
+            </button>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
