@@ -168,6 +168,16 @@ body {
     background: var(--bg-hover);
 }
 
+.cube-select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .cube-select option {
+    background: #ffffff;
+    color: #000000;
+}
+
 .cube-select:disabled {
     opacity: 0.45;
     cursor: not-allowed;
